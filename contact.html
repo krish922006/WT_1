@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    /* === Reset & Base === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #dbeafe);
+      min-height: 100vh;
+      color: #1f2937;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* === Navbar === */
+    .navbar {
+      background: #1e3a8a;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 0 0 16px 16px;
+    }
+
+    .navbar a {
+      color: #ffffff;
+      margin: 0 25px;
+      font-weight: 600;
+      font-size: 17px;
+      position: relative;
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #60a5fa;
+      transition: width 0.3s ease;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    /* === Contact Container === */
+    .contact-container {
+      padding: 60px 20px 30px;
+      text-align: center;
+    }
+
+    .contact-container h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    /* === Section Styling === */
+    .section {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 30px auto;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .section:hover {
+      transform: translateY(-5px);
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      color: #2563eb;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    /* === Contact Form === */
+    .contact-form label {
+      display: block;
+      text-align: left;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      background-color: #f9fafb;
+      transition: 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form select:focus,
+    .contact-form textarea:focus {
+      border-color: #3b82f6;
+      outline: none;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      height: 130px;
+    }
+
+    .contact-form button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      background: linear-gradient(to right, #2563eb, #60a5fa);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: linear-gradient(to right, #1e40af, #3b82f6);
+      transform: translateY(-2px);
+    }
+
+    /* === Contact Info === */
+    .contact-info {
+      text-align: center;
+      color: #1f2937;
+    }
+
+    .contact-info p {
+      margin: 12px 0;
+      font-size: 1rem;
+    }
+
+    .contact-info i {
+      margin-right: 8px;
+      color: #3b82f6;
+    }
+
+    .contact-info h3 {
+      margin-top: 25px;
+      font-size: 1.3rem;
+      color: #374151;
+    }
+
+    /* === Social Icons === */
+    .social-icons {
+      margin-top: 15px;
+    }
+
+    .social-icons a {
+      margin: 0 10px;
+      font-size: 1.8rem;
+      color: #3b82f6;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: #1e40af;
+      transform: scale(1.2);
+    }
+
+    /* === Footer === */
+    footer {
+      background: #1e293b;
+      color: #e5e7eb;
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 0.95rem;
+      margin-top: auto;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 768px) {
+      .contact-container h1 {
+        font-size: 2.2rem;
+      }
+      .section {
+        padding: 25px;
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === Navbar === -->
+  <div class="navbar">
+    <a href="home.html">Home</a>
+    <a href="aboutus.html">About Us</a>
+  </div>
+
+  <!-- === Contact Section === -->
+  <div class="contact-container">
+    <h1>Contact Us</h1>
+
+    <!-- Get in Touch Form -->
+    <div class="section contact-form">
+      <h2>Get in Touch</h2>
+      <form action="https://formspree.io/f/mnngqeqk" method="POST">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+
+        <label for="country">Country</label>
+        <select id="country" name="country">
+          <option value="">Select Country</option>
+          <option>India</option>
+          <option>USA</option>
+          <option>UK</option>
+          <option>Canada</option>
+          <option>Australia</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your message..."></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="section contact-info">
+      <h2>Our Contact Info</h2>
+      <p><i class="fas fa-envelope"></i> Email: bhatiakrish922006@gmail.com</p>
+      <p><i class="fas fa-phone"></i> Phone: +91 8780741212</p>
+
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/krish.bhatia_29?igsh=MWIzc29uZ2FmOGQwcg=="><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/krish-bhatia-8b9a4224b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- === Footer === -->
+  <footer>
+    © 2025 Snaeland Travel. All rights reserved.
+  </footer>
+
+</body>
+</html>
